@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore service traffic, errors and data quality across eight services." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Relay | Service health" />
+    <meta property="og:description" content="Review traffic, error trends and missing data across eight services." />
+    <meta name="twitter:card" content="summary" />
+    <title>Relay | Service health</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong><span aria-hidden="true">▂▅▇</span> Relay</strong> / &nbsp;
+        Operations <small>USAGE SNAPSHOT</small>
+      </div>
+    </header>
+    <main>
+      <h1>Service health</h1>
+      <form id="filters">
+        <label
+          >Service<select name="service">
+            <option value="">All services</option>
+          </select></label
+        >
+        <label>From<input type="date" name="from" required /></label>
+        <label>Through<input type="date" name="to" required /></label>
+        <button>Apply filters</button
+        ><button type="button" id="reset">Reset</button>
+      </form>
+      <p role="status" id="status">Loading usage…</p>
+      <div id="results" hidden>
+        <section id="metrics" aria-label="Selected totals"></section>
+        <details id="quality">
+          <summary></summary>
+          <ul></ul>
+        </details>
+        <section id="focus"></section>
+        <section class="services">
+          <div class="title">
+            <h2>Service breakdown</h2>
+            <input
+              id="find"
+              type="search"
+              placeholder="Find a service"
+              aria-label="Filter table by name"
+            />
+          </div>
+          <p>
+            Choose a service to filter the entire report. Weekly change is in
+            percentage points.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Requests</th>
+                  <th>Errors</th>
+                  <th>Error rate</th>
+                  <th>Weekly change</th>
+                  <th>Review</th>
+                </tr>
+              </thead>
+              <tbody id="body"></tbody>
+            </table>
+          </div>
+          <p id="empty" hidden>
+            No matching service. Clear the search to see all rows.
+          </p>
+        </section>
+        <footer>
+          Flag when the last seven days’ error rate at least doubles and rises
+          by 0.50 percentage points or more versus the preceding week. Both
+          weeks need traffic every day.
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

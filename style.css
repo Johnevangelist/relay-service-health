@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #132f35;
+  --green: #006956;
+  --line: #d5dfdc;
+  --muted: #50686b;
+  --red: #ad3618;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f4f7f5;
+  font:
+    15px/1.45 "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header {
+  background: #103436;
+  color: #d9e6df;
+}
+main,
+header div {
+  width: min(1120px, 93%);
+  margin: auto;
+}
+header div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 62px;
+}
+header strong {
+  font-size: 21px;
+  color: white;
+  letter-spacing: -0.6px;
+}
+header span {
+  color: #8ae0be;
+  font-size: 15px;
+  margin-right: 5px;
+}
+small {
+  margin-left: auto;
+  font: 12px monospace;
+  letter-spacing: 1px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -1.6px;
+  margin: 22px 0 14px;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+form,
+.title {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+label {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+input,
+select,
+button {
+  font:
+    15px "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  padding: 0 13px;
+  height: 41px;
+  border-radius: 7px;
+  background: white;
+  border: 1px solid #a8bab6;
+  min-width: 0;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 600;
+}
+form button:first-of-type {
+  background: var(--green);
+  color: white;
+  border: 0;
+  padding: 0 22px;
+}
+button:hover,
+summary:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid #3670c3;
+  outline-offset: 2px;
+}
+p,
+footer {
+  font-size: 14px;
+  color: var(--muted);
+}
+#status {
+  margin: 16px 0 8px;
+}
+section {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 18px 0;
+}
+#metrics div {
+  padding: 0 7%;
+  color: var(--muted);
+}
+#metrics div + div {
+  border-left: 1px solid var(--line);
+}
+b {
+  display: block;
+  font-size: clamp(19px, 3vw, 34px);
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+#quality {
+  margin: 12px 0;
+  color: #724715;
+  font-size: 14px;
+}
+#focus {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 4%;
+  align-items: center;
+}
+#focus h2 {
+  font-size: 27px;
+  margin: 6px 0;
+}
+#focus p {
+  margin: 9px 0;
+}
+em {
+  font: 600 12px monospace;
+  letter-spacing: 0.7px;
+  color: var(--green);
+}
+.hot {
+  color: var(--red);
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+figcaption {
+  font-weight: 600;
+  font-size: 14px;
+}
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  margin: 10px 0;
+}
+svg text {
+  font:
+    12px "Segoe UI",
+    sans-serif;
+  fill: var(--muted);
+}
+summary {
+  font-weight: 600;
+}
+#daily {
+  grid-column: 1/-1;
+  font-size: 14px;
+  color: var(--green);
+}
+.scroll {
+  overflow: auto;
+}
+.services {
+  margin-top: 18px;
+}
+.title {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  margin-top: 15px;
+  white-space: nowrap;
+}
+th,
+td {
+  text-align: right;
+  padding: 11px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-weight: 600;
+  background: #f1f6f4;
+  color: var(--muted);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+td button {
+  color: var(--green);
+  font: 600 14px monospace;
+  height: auto;
+  border: none;
+  padding: 3px;
+}
+tr:has(.hot) {
+  background: #fff5ec;
+}
+footer {
+  margin: 16px 0 36px;
+}
+@media (max-width: 760px) {
+  #focus {
+    display: block;
+  }
+  figure {
+    margin: 22px 0;
+  }
+  section {
+    padding: 15px;
+  }
+  #metrics {
+    grid-template-columns: 1fr;
+    padding: 6px 0;
+  }
+  #metrics div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 15px;
+  }
+  #metrics div + div {
+    border: 0;
+  }
+  label:first-child {
+    flex-basis: 100%;
+  }
+  label {
+    min-width: 135px;
+  }
+  small {
+    display: none;
+  }
+  input,
+  select {
+    width: 100%;
+  }
+  svg text {
+    font-size: 16px;
+  }
+}
